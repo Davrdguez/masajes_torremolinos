@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import therapistImage from '../assets/ivan-masaje-terapeutico.png';
+import { whatsappUrl } from '../config/site';
+import Icon from './Icon.astro';
+---
+
+<section id="metodo" class="section-space bg-cream">
+  <div class="container-shell grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
+    <div class="relative">
+      <Image
+        src={therapistImage}
+        alt="Iván Sánchez, masajista profesional de Masajes del Tíbet"
+        widths={[480, 720, 960]}
+        sizes="(max-width: 1023px) 100vw, 44vw"
+        format="webp"
+        quality={86}
+        class="aspect-[4/5] w-full rounded-lg object-cover object-[50%_35%] shadow-soft"
+      />
+      <div class="absolute bottom-4 left-4 rounded-md bg-forest/94 px-5 py-4 text-ivory shadow-card">
+        <strong class="block font-display text-2xl text-champagne">Iván Sánchez</strong>
+        <span class="block text-xs text-ivory/65">Masajista profesional · Método Tíbet®</span>
+      </div>
+    </div>
+
+    <div>
+      <span class="eyebrow">Tu bienestar es mi prioridad</span>
+      <h2 class="section-title">Experiencia, precisión y un tratamiento a tu medida.</h2>
+      <p class="section-copy">
+        Cada cuerpo es distinto. Por eso Iván adapta la presión, el ritmo y las técnicas
+        de cada sesión a lo que necesitas hoy.
+      </p>
+      <p class="mt-5 max-w-2xl text-base leading-7 text-ink/66">
+        El Método Tíbet® combina masaje terapéutico profundo, trabajo manual preciso y
+        una atención cercana para liberar tensión, mejorar la movilidad y ayudarte a
+        recuperar el equilibrio físico.
+      </p>
+
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {
+          [
+            'Valoración inicial personalizada',
+            'Más de 20 años de experiencia',
+            'Aceites y material profesional',
+            'Atención discreta y confidencial',
+          ].map((item) => (
+            <li class="flex items-start gap-3 text-sm font-semibold text-forest">
+              <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-gold text-forest">
+                <Icon name="check" size={14} strokeWidth={2.5} />
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary mt-9">
+        Consultar mi caso
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>

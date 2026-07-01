@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { siteConfig } from '../config/site';
+
+const title = `Aviso legal | ${siteConfig.businessName}`;
+const description = `Información legal de ${siteConfig.businessName}.`;
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <Header />
+  <main id="contenido" class="section-space pt-32">
+    <article class="container-shell max-w-3xl">
+      <span class="eyebrow">Información legal</span>
+      <h1 class="section-title">Aviso legal</h1>
+      <div class="mt-10 space-y-8 text-sm leading-7 text-ink/68">
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Datos del titular</h2>
+          <p class="mt-2">
+            Titular: {siteConfig.professionalName}<br />
+            Nombre comercial: {siteConfig.businessName}<br />
+            Área de actividad: {siteConfig.city}, Alicante<br />
+            Teléfono: {siteConfig.phoneDisplay}
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Objeto</h2>
+          <p class="mt-2">
+            Este sitio facilita información sobre servicios de masaje a domicilio y
+            permite solicitar una reserva. Su contenido es informativo y no sustituye
+            el diagnóstico ni el tratamiento de un profesional sanitario.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Responsabilidad</h2>
+          <p class="mt-2">
+            La persona usuaria se compromete a utilizar el sitio de forma lícita. El
+            titular no se responsabiliza de interrupciones ajenas a su control ni del
+            uso indebido de la información publicada.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

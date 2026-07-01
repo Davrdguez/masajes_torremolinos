@@ -1,0 +1,47 @@
+---
+import { faqs, whatsappUrl } from '../config/site';
+import Icon from './Icon.astro';
+---
+
+<section id="preguntas" class="section-space bg-cream">
+  <div class="container-shell grid items-start gap-12 lg:grid-cols-[0.68fr_1.32fr] lg:gap-20">
+    <div class="lg:sticky lg:top-32">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="section-title">Antes de tu primera sesión.</h2>
+      <p class="section-copy">
+        Resolvemos las dudas habituales para que reserves con toda la información.
+      </p>
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-7 inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-gold-soft"
+      >
+        Hacer otra pregunta
+        <Icon name="arrow" size={17} />
+      </a>
+    </div>
+
+    <div class="space-y-3">
+      {
+        faqs.map((faq, index) => (
+          <details
+            class="group rounded-md border border-forest/10 bg-ivory open:border-gold/45 open:shadow-card"
+            open={index === 0}
+          >
+            <summary class="flex min-h-18 cursor-pointer list-none items-center justify-between gap-5 px-5 py-4 text-left font-display text-lg font-semibold text-forest marker:hidden md:px-7 md:text-xl">
+              {faq.question}
+              <span class="relative grid size-8 shrink-0 place-items-center rounded border border-forest/18 text-forest transition-transform group-open:rotate-45">
+                <span class="absolute h-px w-3 bg-current"></span>
+                <span class="absolute h-3 w-px bg-current"></span>
+              </span>
+            </summary>
+            <p class="border-t border-forest/8 px-5 py-5 text-sm leading-7 text-ink/62 md:px-7">
+              {faq.answer}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

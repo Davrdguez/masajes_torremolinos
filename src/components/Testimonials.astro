@@ -1,0 +1,62 @@
+---
+import { siteConfig, testimonials } from '../config/site';
+import Icon from './Icon.astro';
+---
+
+<section id="resenas" class="section-space bg-ivory">
+  <div class="container-shell">
+    <div class="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+      <div>
+        <span class="eyebrow">Opiniones reales</span>
+        <h2 class="section-title">La confianza se gana sesión a sesión.</h2>
+      </div>
+      <div class="border-l border-gold/45 pl-6">
+        <div class="flex gap-1 text-gold" aria-label="5 de 5 estrellas">
+          {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={17} strokeWidth={1.7} />)}
+        </div>
+        <strong class="mt-2 block text-sm text-forest">
+          Excelente · {siteConfig.reviewCount} reseñas
+        </strong>
+        <span class="text-xs text-ink/48">Opiniones publicadas en Google</span>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-4 lg:grid-cols-3">
+      {
+        testimonials.map((testimonial, index) => (
+          <figure
+            class:list={[
+              'rounded-lg border p-7 md:p-8',
+              index === 1
+                ? 'border-gold/45 bg-forest text-ivory'
+                : 'border-forest/10 bg-cream text-ink',
+            ]}
+          >
+            <div class="flex gap-1 text-gold" aria-label="5 de 5 estrellas">
+              {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={14} strokeWidth={1.7} />)}
+            </div>
+            <blockquote
+              class:list={[
+                'mt-6 font-display text-2xl leading-8',
+                index === 1 ? 'text-ivory' : 'text-forest',
+              ]}
+            >
+              “{testimonial.quote}”
+            </blockquote>
+            <figcaption
+              class:list={[
+                'mt-7 border-t pt-5',
+                index === 1 ? 'border-white/14' : 'border-forest/10',
+              ]}
+            >
+              <strong class="block text-sm">{testimonial.name}</strong>
+              <span class:list={['mt-1 block text-xs', index === 1 ? 'text-ivory/48' : 'text-ink/45']}>
+                {testimonial.detail}
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

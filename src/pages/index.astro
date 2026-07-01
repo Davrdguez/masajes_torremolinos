@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Benefits from '../components/Benefits.astro';
+import FAQ from '../components/FAQ.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Pricing from '../components/Pricing.astro';
+import ProblemSolution from '../components/ProblemSolution.astro';
+import ServiceArea from '../components/ServiceArea.astro';
+import Services from '../components/Services.astro';
+import Testimonials from '../components/Testimonials.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { faqs, services, siteConfig } from '../config/site';
+
+const title = `Masaje terapéutico en ${siteConfig.city} | ${siteConfig.businessName}`;
+const description = `Masajista profesional a domicilio en ${siteConfig.city}. Más de 20 años de experiencia en contracturas, dolor de espalda, cervicales y estrés.`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'HealthAndBeautyBusiness',
+  name: siteConfig.businessName,
+  description,
+  telephone: `+${siteConfig.phone}`,
+  url: siteConfig.siteUrl,
+  areaServed: siteConfig.serviceAreas.map((name) => ({
+    '@type': 'City',
+    name,
+  })),
+  priceRange: `${siteConfig.prices.sixtyMinutes}€–${siteConfig.prices.ninetyMinutes}€`,
+  openingHours: 'Mo-Su 09:00-22:00',
+  sameAs: [siteConfig.instagram, siteConfig.facebook],
+  founder: {
+    '@type': 'Person',
+    name: siteConfig.professionalName,
+  },
+  makesOffer: services.map((service) => ({
+    '@type': 'Offer',
+    itemOffered: {
+      '@type': 'Service',
+      name: service.title,
+      description: service.description,
+      areaServed: siteConfig.city,
+    },
+  })),
+};
+
+const faqStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqStructuredData)} />
+
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <Benefits />
+    <ProblemSolution />
+    <Services />
+    <HowItWorks />
+    <Pricing />
+    <ServiceArea />
+    <Testimonials />
+    <FAQ />
+    <FinalCTA />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</BaseLayout>

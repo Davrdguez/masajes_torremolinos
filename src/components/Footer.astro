@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-masajes-del-tibet.png';
+import { navItems, siteConfig, whatsappUrl } from '../config/site';
+---
+
+<footer class="border-t border-white/10 bg-forest pb-24 pt-14 text-ivory md:pb-8">
+  <div class="container-shell">
+    <div class="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-[1.1fr_1fr_1fr]">
+      <div>
+        <a href="#inicio" class="flex items-center gap-4">
+          <span class="size-16 overflow-hidden rounded-full border border-gold/50 bg-black">
+            <Image src={logo} alt="" width={128} height={128} class="size-full object-cover" />
+          </span>
+          <span>
+            <strong class="block font-display text-xl text-ivory">{siteConfig.businessName}</strong>
+            <span class="block text-xs text-champagne/65">Método Tíbet®</span>
+          </span>
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-6 text-ivory/48">
+          Masaje terapéutico profesional a domicilio en Torrevieja y alrededores.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-sans text-xs font-extrabold uppercase tracking-[0.14em] text-champagne">
+          Enlaces
+        </h2>
+        <nav class="mt-4 grid grid-cols-2 gap-x-5 gap-y-2.5" aria-label="Enlaces del pie">
+          {
+            navItems.map((item) => (
+              <a href={item.href} class="text-sm text-ivory/55 hover:text-champagne">
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+
+      <div>
+        <h2 class="font-sans text-xs font-extrabold uppercase tracking-[0.14em] text-champagne">
+          Contacto
+        </h2>
+        <address class="mt-4 space-y-2 text-sm not-italic text-ivory/55">
+          <p>{siteConfig.city} y alrededores</p>
+          <p>{siteConfig.availability}</p>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block font-bold text-champagne hover:text-ivory"
+          >
+            {siteConfig.phoneDisplay}
+          </a>
+        </address>
+        <div class="mt-4 flex gap-4 text-xs">
+          <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" class="text-ivory/50 hover:text-champagne">Instagram</a>
+          <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" class="text-ivory/50 hover:text-champagne">Facebook</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 pt-6 text-[0.7rem] text-ivory/35 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {new Date().getFullYear()} {siteConfig.businessName}. Todos los derechos reservados.</p>
+      <div class="flex gap-4">
+        <a href="/aviso-legal" class="hover:text-champagne">Aviso legal</a>
+        <a href="/privacidad" class="hover:text-champagne">Privacidad</a>
+      </div>
+    </div>
+  </div>
+</footer>

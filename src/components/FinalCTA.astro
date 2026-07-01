@@ -1,0 +1,41 @@
+---
+import { siteConfig, whatsappUrl } from '../config/site';
+import Icon from './Icon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+---
+
+<section id="contacto" class="bg-olive py-20 text-ivory md:py-28">
+  <div class="container-shell grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+    <div class="max-w-3xl">
+      <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-champagne">
+        Tu cuerpo te está pidiendo una pausa
+      </p>
+      <h2 class="mt-5 text-[clamp(2.7rem,7vw,5rem)] font-medium leading-[1] text-ivory">
+        Reserva tu masaje terapéutico.
+      </h2>
+      <p class="mt-6 max-w-2xl text-base leading-7 text-ivory/64 md:text-lg">
+        Escríbenos por WhatsApp. Iván te ayudará a elegir la duración y el tratamiento
+        más adecuado para ti.
+      </p>
+    </div>
+    <div class="lg:text-right">
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary !min-h-14 !px-7"
+        aria-label={`Reservar ahora con ${siteConfig.professionalName} por WhatsApp`}
+      >
+        <WhatsAppIcon size={22} />
+        Reservar por WhatsApp
+      </a>
+      <a
+        href={`tel:+${siteConfig.phone}`}
+        class="mt-4 flex items-center gap-2 text-sm font-bold text-champagne lg:justify-end"
+      >
+        <Icon name="message" size={17} />
+        {siteConfig.phoneDisplay}
+      </a>
+    </div>
+  </div>
+</section>

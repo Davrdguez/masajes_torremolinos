@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { siteConfig } from '../config/site';
+
+const title = `Privacidad | ${siteConfig.businessName}`;
+const description = `Política de privacidad de ${siteConfig.businessName}.`;
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <Header />
+  <main id="contenido" class="section-space pt-32">
+    <article class="container-shell max-w-3xl">
+      <span class="eyebrow">Protección de datos</span>
+      <h1 class="section-title">Política de privacidad</h1>
+      <div class="mt-10 space-y-8 text-sm leading-7 text-ink/68">
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Responsable</h2>
+          <p class="mt-2">
+            {siteConfig.professionalName}, responsable de {siteConfig.businessName}.
+            Contacto: {siteConfig.phoneDisplay}.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Datos tratados</h2>
+          <p class="mt-2">
+            Cuando contactas por WhatsApp, se utilizan los datos que facilitas para
+            responder a tu consulta, gestionar la cita y prestar el servicio solicitado.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Conservación y derechos</h2>
+          <p class="mt-2">
+            Los datos se conservan solo durante el tiempo necesario para atender la
+            relación profesional y las obligaciones legales. Puedes solicitar acceso,
+            rectificación, supresión u oposición mediante el teléfono indicado.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Servicios externos</h2>
+          <p class="mt-2">
+            Al usar el botón de reserva, accedes a WhatsApp, un servicio externo sujeto
+            a sus propias condiciones y política de privacidad.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
