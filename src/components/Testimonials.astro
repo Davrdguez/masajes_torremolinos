@@ -1,62 +1,91 @@
 ---
 import { siteConfig, testimonials } from '../config/site';
+import { enReviews } from '../config/en';
 import Icon from './Icon.astro';
+
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
 ---
 
-<section id="resenas" class="section-space bg-ivory">
+<section id="resenas" class="section-space bg-ivory" data-reveal>
   <div class="container-shell">
     <div class="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
       <div>
-        <span class="eyebrow">Opiniones reales</span>
-        <h2 class="section-title">La confianza se gana sesión a sesión.</h2>
+        <span class="eyebrow">{isEs ? 'Opiniones reales' : enReviews.eyebrow}</span>
+        <h2 class="section-title">{isEs ? 'La confianza se gana sesión a sesión.' : enReviews.heading}</h2>
       </div>
       <div class="border-l border-gold/45 pl-6">
+        <div class="mb-2 flex items-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path
+              fill="#EA4335"
+              d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+            />
+            <path
+              fill="#4285F4"
+              d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+            />
+            <path
+              fill="#34A853"
+              d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+            />
+          </svg>
+          <span class="text-xs font-bold uppercase tracking-[0.08em] text-ink/55">{isEs ? 'Reseñas en Google' : enReviews.googleLabel}</span>
+        </div>
         <div class="flex gap-1 text-gold" aria-label="5 de 5 estrellas">
           {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={17} strokeWidth={1.7} />)}
         </div>
         <strong class="mt-2 block text-sm text-forest">
-          Excelente · {siteConfig.reviewCount} reseñas
+          {isEs
+            ? `${String(siteConfig.ratingValue).replace('.', ',')} · ${siteConfig.reviewCount} reseñas`
+            : `${siteConfig.ratingValue} · ${siteConfig.reviewCount} reviews`}
         </strong>
-        <span class="text-xs text-ink/48">Opiniones publicadas en Google</span>
       </div>
     </div>
 
-    <div class="mt-12 grid gap-4 lg:grid-cols-3">
+    <div
+      class="mt-12 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0"
+      style="scrollbar-width: thin;"
+    >
       {
-        testimonials.map((testimonial, index) => (
-          <figure
-            class:list={[
-              'rounded-lg border p-7 md:p-8',
-              index === 1
-                ? 'border-gold/45 bg-forest text-ivory'
-                : 'border-forest/10 bg-cream text-ink',
-            ]}
-          >
+        testimonials.map((testimonial) => (
+          <figure class="w-[16.5rem] shrink-0 snap-start rounded-lg border border-forest/10 bg-cream p-6 sm:w-72">
             <div class="flex gap-1 text-gold" aria-label="5 de 5 estrellas">
               {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={14} strokeWidth={1.7} />)}
             </div>
-            <blockquote
-              class:list={[
-                'mt-6 font-display text-2xl leading-8',
-                index === 1 ? 'text-ivory' : 'text-forest',
-              ]}
-            >
-              “{testimonial.quote}”
+            <blockquote class="mt-4 font-display text-lg leading-7 text-forest">
+              &ldquo;{testimonial.quote}&rdquo;
             </blockquote>
-            <figcaption
-              class:list={[
-                'mt-7 border-t pt-5',
-                index === 1 ? 'border-white/14' : 'border-forest/10',
-              ]}
-            >
+            <figcaption class="mt-5 border-t border-forest/10 pt-4">
               <strong class="block text-sm">{testimonial.name}</strong>
-              <span class:list={['mt-1 block text-xs', index === 1 ? 'text-ivory/48' : 'text-ink/45']}>
-                {testimonial.detail}
+              <span class="mt-1 flex items-center gap-1.5 text-xs text-ink/45">
+                <Icon name="check" size={12} strokeWidth={2.5} class="text-gold-soft" />
+                {isEs ? testimonial.detail : 'Verified Google review'}
               </span>
             </figcaption>
           </figure>
         ))
       }
+    </div>
+
+    <div class="mt-6 flex justify-center sm:justify-start">
+      <a
+        href={siteConfig.googleMapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm font-bold text-gold-soft hover:text-forest"
+      >
+        {isEs ? 'Ver todas las opiniones en Google Maps' : enReviews.ctaLink}
+        <Icon name="arrow" size={17} />
+      </a>
     </div>
   </div>
 </section>

@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import aboutImage from '../assets/ivan-sobre-mi.jpg';
+import { aboutBullets, whatsappUrl } from '../config/site';
+import { enAbout } from '../config/en';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+---
+
+<section id="sobre-mi" class="section-space bg-cream" data-reveal>
+  <div class="container-shell grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
+    <div class="relative">
+      <Image
+        src={aboutImage}
+        alt="Iván Sánchez, masajista profesional a domicilio en Torrevieja"
+        widths={[480, 720, 960]}
+        sizes="(max-width: 1023px) 100vw, 44vw"
+        format="webp"
+        quality={86}
+        class="aspect-[4/5] w-full rounded-lg object-cover object-[50%_20%] shadow-soft"
+      />
+      <div class="absolute bottom-4 left-4 rounded-md bg-forest/94 px-5 py-4 text-ivory shadow-card">
+        <strong class="block font-display text-2xl text-champagne">Iván Sánchez</strong>
+        <span class="block text-xs text-ivory/65">
+          {isEs ? 'Masajista profesional · Método Tíbet®' : enAbout.captionRole}
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <span class="eyebrow">{isEs ? 'Sobre mí' : enAbout.eyebrow}</span>
+      <h2 class="section-title">{isEs ? 'Hola, soy Iván Sánchez.' : enAbout.heading}</h2>
+      <p class="section-copy">
+        {
+          isEs
+            ? 'Soy masajista profesional con más de 20 años de experiencia, especializado en masaje terapéutico a domicilio.'
+            : enAbout.paragraphs[0]
+        }
+      </p>
+      <p class="mt-5 max-w-2xl text-base leading-7 text-ink/66">
+        {
+          isEs
+            ? 'Mi forma de trabajar se basa en una atención cercana, profesional y completamente personalizada. Cada sesión se adapta a las necesidades de cada persona para ofrecer una experiencia de calidad en la comodidad de su hogar.'
+            : enAbout.paragraphs[1]
+        }
+      </p>
+      <p class="mt-4 max-w-2xl text-base leading-7 text-ink/66">
+        {
+          isEs
+            ? 'Me desplazo con todo el material necesario para que solo tengas que relajarte y disfrutar del tratamiento. Mi objetivo es ayudarte a sentirte mejor desde la primera sesión.'
+            : enAbout.paragraphs[2]
+        }
+      </p>
+
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {
+          (isEs ? aboutBullets : enAbout.bullets).map((item) => (
+            <li class="flex items-start gap-3 text-sm font-semibold text-forest">
+              <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-gold text-forest">
+                <Icon name="check" size={14} strokeWidth={2.5} />
+              </span>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-cta="about_me" class="btn-secondary mt-9">
+        {isEs ? 'Consultar mi caso' : enAbout.cta}
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,30 +1,51 @@
 ---
 import { faqs, whatsappUrl } from '../config/site';
+import { enFaqs, enFaqSection } from '../config/en';
 import Icon from './Icon.astro';
+
+interface Props {
+  lang?: 'es' | 'en';
+  /** Restrict the accordion to these FAQ ids, in this order. Defaults to the full list. */
+  onlyIds?: string[];
+}
+
+const { lang = 'es', onlyIds } = Astro.props;
+const isEs = lang === 'es';
+const allItems = isEs ? faqs : enFaqs;
+const items = onlyIds
+  ? onlyIds
+      .map((id) => allItems.find((faq) => faq.id === id))
+      .filter((faq): faq is (typeof allItems)[number] => Boolean(faq))
+  : allItems;
 ---
 
-<section id="preguntas" class="section-space bg-cream">
+<section id="preguntas" class="section-space bg-cream" data-reveal>
   <div class="container-shell grid items-start gap-12 lg:grid-cols-[0.68fr_1.32fr] lg:gap-20">
     <div class="lg:sticky lg:top-32">
-      <span class="eyebrow">Preguntas frecuentes</span>
-      <h2 class="section-title">Antes de tu primera sesión.</h2>
+      <span class="eyebrow">{isEs ? 'Preguntas frecuentes' : enFaqSection.eyebrow}</span>
+      <h2 class="section-title">{isEs ? 'Antes de tu primera sesión.' : enFaqSection.heading}</h2>
       <p class="section-copy">
-        Resolvemos las dudas habituales para que reserves con toda la información.
+        {
+          isEs
+            ? 'Resolvemos las dudas habituales para que reserves con toda la información.'
+            : enFaqSection.paragraph
+        }
       </p>
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        data-cta="faq"
         class="mt-7 inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-gold-soft"
       >
-        Hacer otra pregunta
+        {isEs ? 'Hacer otra pregunta' : enFaqSection.ctaLink}
         <Icon name="arrow" size={17} />
       </a>
     </div>
 
     <div class="space-y-3">
       {
-        faqs.map((faq, index) => (
+        items.map((faq, index) => (
           <details
             class="group rounded-md border border-forest/10 bg-ivory open:border-gold/45 open:shadow-card"
             open={index === 0}

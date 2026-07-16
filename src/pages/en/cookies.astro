@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { siteConfig } from '../../config/site';
+
+const title = `Cookie Policy | ${siteConfig.businessName}`;
+const description = `Information about the cookies used on ${siteConfig.businessName}.`;
+---
+
+<BaseLayout title={title} description={description} lang="en" noindex canonicalPath="/en/cookies/">
+  <Header lang="en" />
+  <main id="contenido" class="section-space pt-32">
+    <article class="container-shell max-w-3xl">
+      <span class="eyebrow">Cookies</span>
+      <h1 class="section-title">Cookie Policy</h1>
+      <div class="mt-10 space-y-8 text-sm leading-7 text-ink/68">
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">What are cookies?</h2>
+          <p class="mt-2">
+            They are small files stored in your browser when you visit a website. They're
+            used to remember your preferences or to understand how the site is used.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Cookies we use</h2>
+          <p class="mt-2">
+            <strong>Necessary:</strong> store your decision about this very cookie notice
+            so it isn't shown again. They don't require your consent.
+          </p>
+          <p class="mt-2">
+            <strong>Analytics (Google Analytics):</strong> only activated if you accept
+            cookies in the notice. They help us understand how many people visit the site
+            and which pages are most useful. You can reject them without affecting how the
+            site works.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Changing your preference</h2>
+          <p class="mt-2">
+            You can change your decision at any time by clearing this site's data from
+            your browser settings; the cookie notice will appear again the next time you
+            visit.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <Footer lang="en" />
+</BaseLayout>

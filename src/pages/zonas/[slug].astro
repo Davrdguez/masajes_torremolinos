@@ -1,0 +1,76 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import ZonaPage from '../../components/ZonaPage.astro';
+import { zonas } from '../../content/zonas';
+import { siteConfig } from '../../config/site';
+
+export function getStaticPaths() {
+  return zonas.map((zona) => ({
+    params: { slug: zona.slug },
+    props: { zona },
+  }));
+}
+
+const { zona } = Astro.props;
+const content = zona.es;
+
+const canonicalPath = `/zonas/${zona.slug}/`;
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/*', { eager: true });
+const heroImage = images[`../../assets/${zona.heroPhoto}`]?.default;
+
+let ogImage: string | undefined;
+if (heroImage) {
+  const ogImageResult = await getImage({ src: heroImage, width: 1200, height: 630, format: 'webp' });
+  ogImage = new URL(ogImageResult.src, siteConfig.siteUrl).toString();
+}
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Masaje terapéutico a domicilio',
+  provider: {
+    '@type': 'LocalBusiness',
+    name: siteConfig.businessName,
+    telephone: `+${siteConfig.phone}`,
+    founder: { '@type': 'Person', name: siteConfig.professionalName },
+  },
+  areaServed: { '@type': 'City', name: zona.name },
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'EUR',
+    priceRange: `${siteConfig.prices.sixtyMinutes}€–${siteConfig.prices.ninetyMinutes}€`,
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteConfig.siteUrl },
+    { '@type': 'ListItem', position: 2, name: 'Zonas', item: new URL('/zonas/', siteConfig.siteUrl).toString() },
+    { '@type': 'ListItem', position: 3, name: zona.name, item: canonicalUrl },
+  ],
+};
+---
+
+<BaseLayout
+  title={content.metaTitle}
+  description={content.metaDescription}
+  canonicalPath={canonicalPath}
+  alternatePath={{ es: canonicalPath, en: `/en/zonas/${zona.slug}/` }}
+  ogImage={ogImage}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <Header />
+  <main id="contenido">
+    <ZonaPage zona={zona} lang="es" />
+  </main>
+  <Footer />
+</BaseLayout>

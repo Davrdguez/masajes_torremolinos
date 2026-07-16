@@ -1,51 +1,75 @@
 ---
-import { siteConfig, whatsappUrl } from '../config/site';
+import { serviceAreaKit, siteConfig, whatsappUrl } from '../config/site';
+import { enAreas } from '../config/en';
+import { zonas } from '../content/zonas';
 import Icon from './Icon.astro';
+
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+const zonasBase = isEs ? '/zonas' : '/en/zonas';
 ---
 
-<section class="section-space bg-sage">
+<section id="zonas" class="section-space bg-ivory" data-reveal>
   <div class="container-shell grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
     <div>
-      <span class="eyebrow">Servicio a domicilio</span>
-      <h2 class="section-title">El bienestar llega hasta tu puerta.</h2>
+      <span class="eyebrow">{isEs ? 'Zonas donde trabajo' : enAreas.eyebrow}</span>
+      <h2 class="section-title">
+        {isEs ? 'Servicio a domicilio en Torrevieja y alrededores.' : enAreas.heading}
+      </h2>
       <p class="section-copy">
-        Iván se desplaza con camilla, aceites y todo el material necesario. Solo tienes
-        que preparar un espacio cómodo y dejar que empiece tu sesión.
+        {
+          isEs
+            ? 'Ofrezco masajes a domicilio en La Mata, Guardamar del Segura y Orihuela Costa, además de en el resto de Torrevieja y alrededores. Iván se desplaza con camilla, aceites y todo el material necesario. Solo tienes que preparar un espacio cómodo y dejar que empiece tu sesión.'
+            : enAreas.paragraph
+        }
       </p>
 
-      <ul class="mt-8 grid gap-x-7 gap-y-4 sm:grid-cols-2" aria-label="Zonas habituales">
+      <ul class="mt-8 grid gap-x-7 gap-y-4 sm:grid-cols-2" aria-label="Zonas donde trabajo">
         {
-          siteConfig.serviceAreas.map((area) => (
-            <li class="flex items-center gap-3 border-b border-forest/14 pb-3 text-sm font-bold text-forest">
-              <Icon name="pin" size={19} class="text-gold-soft" />
-              {area}
-            </li>
-          ))
+          siteConfig.serviceAreas.map((area) => {
+            const zona = zonas.find((item) => item.name === area);
+            return (
+              <li class="border-b border-forest/14 pb-3">
+                {zona ? (
+                  <a
+                    href={`${zonasBase}/${zona.slug}`}
+                    class="flex items-center gap-3 text-sm font-bold text-forest hover:text-gold-soft"
+                  >
+                    <Icon name="pin" size={19} class="text-gold-soft" />
+                    {area}
+                  </a>
+                ) : (
+                  <span class="flex items-center gap-3 text-sm font-bold text-forest">
+                    <Icon name="pin" size={19} class="text-gold-soft" />
+                    {area}
+                  </span>
+                )}
+              </li>
+            );
+          })
         }
       </ul>
 
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-secondary mt-8"
-      >
-        Consultar mi zona
+      <p class="mt-6 text-sm text-ink/60">
+        {isEs ? 'Si tu zona no aparece, consúltame sin compromiso.' : enAreas.note}
+      </p>
+
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-cta="service_area" class="btn-secondary mt-8">
+        {isEs ? 'Consultar mi zona' : enAreas.cta}
         <Icon name="arrow" size={17} />
       </a>
     </div>
 
     <div class="rounded-lg bg-forest p-8 text-ivory shadow-soft md:p-10">
       <Icon name="home" size={38} strokeWidth={1.35} class="text-champagne" />
-      <h3 class="mt-6 text-3xl font-medium text-ivory">Todo preparado para ti</h3>
+      <h3 class="mt-6 text-3xl font-medium text-ivory">{isEs ? 'Todo preparado para ti' : enAreas.boxHeading}</h3>
       <ul class="mt-7 space-y-4">
         {
-          [
-            'Camilla profesional',
-            'Aceites de alta calidad',
-            'Textiles y material de sesión',
-            'Valoración antes de empezar',
-          ].map((item) => (
+          (isEs ? serviceAreaKit : enAreas.boxItems).map((item) => (
             <li class="flex items-center gap-3 text-sm text-ivory/72">
               <Icon name="check" size={17} strokeWidth={2.4} class="text-champagne" />
               {item}
@@ -54,8 +78,11 @@ import Icon from './Icon.astro';
         }
       </ul>
       <p class="mt-8 border-t border-white/14 pt-6 text-xs leading-5 text-ivory/48">
-        Para zonas fuera del área habitual, consulta disponibilidad y desplazamiento
-        antes de reservar.
+        {
+          isEs
+            ? 'Para zonas fuera del área habitual, consulta disponibilidad y desplazamiento antes de reservar.'
+            : enAreas.boxNote
+        }
       </p>
     </div>
   </div>

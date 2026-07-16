@@ -1,0 +1,101 @@
+---
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+
+const isEs = lang === 'es';
+const rejectLabel = isEs ? 'Rechazar' : 'Reject';
+const acceptLabel = isEs ? 'Aceptar' : 'Accept';
+---
+
+<div
+  id="cookie-banner"
+  class="fixed inset-x-0 bottom-0 z-50 hidden border-t border-white/10 bg-forest px-4 py-5 text-ivory shadow-soft md:px-6"
+  role="dialog"
+  aria-live="polite"
+  aria-label="Aviso de cookies"
+>
+  <div class="container-shell flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <p class="max-w-2xl text-sm leading-6 text-ivory/78">
+      {
+        isEs ? (
+          <Fragment>
+            Usamos cookies necesarias para el funcionamiento de la web y, si lo aceptas,
+            cookies analíticas para entender cómo se usa el sitio. Puedes leer más en la
+            <a href="/cookies" class="font-bold text-champagne underline hover:text-ivory">
+              Política de cookies
+            </a>
+            .
+          </Fragment>
+        ) : (
+          <Fragment>
+            We use cookies necessary for the site to work and, if you accept, analytics
+            cookies to understand how the site is used. You can read more in our
+            <a href="/en/cookies" class="font-bold text-champagne underline hover:text-ivory">
+              Cookie Policy
+            </a>
+            .
+          </Fragment>
+        )
+      }
+    </p>
+    <div class="flex shrink-0 gap-3">
+      <button
+        id="cookie-reject"
+        type="button"
+        class="btn-secondary !min-h-11 !border-ivory/30 !text-ivory hover:!bg-white/10"
+      >
+        {rejectLabel}
+      </button>
+      <button id="cookie-accept" type="button" class="btn-primary !min-h-11 !bg-gold !text-forest hover:!bg-champagne">
+        {acceptLabel}
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ga4MeasurementId = 'G-4Q3XCL1DLF';
+  const STORAGE_KEY = 'cookie-consent';
+
+  function loadGA4(measurementId: string) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    document.head.appendChild(script);
+
+    (window as any).dataLayer = (window as any).dataLayer || [];
+    (window as any).gtag = function gtag() {
+      (window as any).dataLayer.push(arguments);
+    };
+    (window as any).gtag('js', new Date());
+    (window as any).gtag('config', measurementId);
+  }
+
+  const banner = document.querySelector('#cookie-banner');
+  const acceptButton = document.querySelector('#cookie-accept');
+  const rejectButton = document.querySelector('#cookie-reject');
+
+  const storedConsent = localStorage.getItem(STORAGE_KEY);
+
+  if (storedConsent === 'accepted' && ga4MeasurementId) {
+    loadGA4(ga4MeasurementId);
+  } else if (!storedConsent) {
+    banner?.classList.remove('hidden');
+    document.body.classList.add('cookie-banner-visible');
+  }
+
+  const resolveConsent = (value: string) => {
+    localStorage.setItem(STORAGE_KEY, value);
+    banner?.classList.add('hidden');
+    document.body.classList.remove('cookie-banner-visible');
+    if (value === 'accepted' && ga4MeasurementId) {
+      loadGA4(ga4MeasurementId);
+    }
+  };
+
+  acceptButton?.addEventListener('click', () => resolveConsent('accepted'));
+  rejectButton?.addEventListener('click', () => resolveConsent('rejected'));
+</script>

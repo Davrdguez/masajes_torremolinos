@@ -1,22 +1,28 @@
 ---
+import { getImage } from 'astro:assets';
+import heroImage from '../assets/ivan-masaje-terapeutico.png';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import About from '../components/About.astro';
 import Benefits from '../components/Benefits.astro';
 import FAQ from '../components/FAQ.astro';
 import FinalCTA from '../components/FinalCTA.astro';
 import Footer from '../components/Footer.astro';
+import Gallery from '../components/Gallery.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import HomeSeoSection from '../components/HomeSeoSection.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Pricing from '../components/Pricing.astro';
-import ProblemSolution from '../components/ProblemSolution.astro';
+import Service from '../components/Service.astro';
 import ServiceArea from '../components/ServiceArea.astro';
-import Services from '../components/Services.astro';
 import Testimonials from '../components/Testimonials.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
-import { faqs, services, siteConfig } from '../config/site';
+import { faqs, siteConfig } from '../config/site';
 
-const title = `Masaje terapéutico en ${siteConfig.city} | ${siteConfig.businessName}`;
-const description = `Masajista profesional a domicilio en ${siteConfig.city}. Más de 20 años de experiencia en contracturas, dolor de espalda, cervicales y estrés.`;
+const title = `Masajista en ${siteConfig.city} | Masaje a domicilio | ${siteConfig.businessName}`;
+const description = `Masajista profesional a domicilio en ${siteConfig.city}, La Mata, Guardamar del Segura y Orihuela Costa. Masaje terapéutico y descontracturante desde ${siteConfig.prices.sixtyMinutes}€, con más de 20 años de experiencia.`;
+
+const ogImageResult = await getImage({ src: heroImage, width: 1200, height: 630, format: 'webp' });
+const ogImage = new URL(ogImageResult.src, siteConfig.siteUrl).toString();
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -25,10 +31,22 @@ const structuredData = {
   description,
   telephone: `+${siteConfig.phone}`,
   url: siteConfig.siteUrl,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: siteConfig.city,
+    addressRegion: siteConfig.region,
+    addressCountry: 'ES',
+  },
   areaServed: siteConfig.serviceAreas.map((name) => ({
     '@type': 'City',
     name,
   })),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: siteConfig.ratingValue,
+    reviewCount: siteConfig.reviewCount,
+    bestRating: 5,
+  },
   priceRange: `${siteConfig.prices.sixtyMinutes}€–${siteConfig.prices.ninetyMinutes}€`,
   openingHours: 'Mo-Su 09:00-22:00',
   sameAs: [siteConfig.instagram, siteConfig.facebook],
@@ -36,15 +54,18 @@ const structuredData = {
     '@type': 'Person',
     name: siteConfig.professionalName,
   },
-  makesOffer: services.map((service) => ({
-    '@type': 'Offer',
-    itemOffered: {
-      '@type': 'Service',
-      name: service.title,
-      description: service.description,
-      areaServed: siteConfig.city,
+  makesOffer: [
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Masaje Terapéutico',
+        description:
+          'Cada persona es diferente. Por eso cada masaje se adapta a tus necesidades, combinando distintas técnicas para ofrecer un tratamiento totalmente personalizado.',
+        areaServed: siteConfig.city,
+      },
     },
-  })),
+  ],
 };
 
 const faqStructuredData = {
@@ -61,23 +82,24 @@ const faqStructuredData = {
 };
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} ogImage={ogImage}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqStructuredData)} />
 
   <Header />
   <main id="contenido">
     <Hero />
-    <Benefits />
-    <ProblemSolution />
-    <Services />
-    <HowItWorks />
-    <Pricing />
-    <ServiceArea />
     <Testimonials />
+    <About />
+    <Service />
+    <Pricing />
+    <Benefits />
+    <ServiceArea />
+    <HomeSeoSection />
+    <HowItWorks />
+    <Gallery />
     <FAQ />
     <FinalCTA />
   </main>
   <Footer />
-  <WhatsAppButton />
 </BaseLayout>

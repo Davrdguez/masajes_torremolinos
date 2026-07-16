@@ -1,0 +1,105 @@
+---
+import { getImage } from 'astro:assets';
+import heroImage from '../../assets/ivan-masaje-terapeutico.png';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import About from '../../components/About.astro';
+import Benefits from '../../components/Benefits.astro';
+import FAQ from '../../components/FAQ.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import Footer from '../../components/Footer.astro';
+import Gallery from '../../components/Gallery.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import Pricing from '../../components/Pricing.astro';
+import Service from '../../components/Service.astro';
+import ServiceArea from '../../components/ServiceArea.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import { enFaqs } from '../../config/en';
+import { siteConfig } from '../../config/site';
+
+const title = 'Massage therapist in Torrevieja | Home massage | Masajes del Tíbet';
+const description =
+  'Professional mobile massage therapist in Torrevieja, La Mata, Guardamar del Segura and Orihuela Costa. Therapeutic and deep-tissue massage from €50, with over 20 years of experience.';
+
+const ogImageResult = await getImage({ src: heroImage, width: 1200, height: 630, format: 'webp' });
+const ogImage = new URL(ogImageResult.src, siteConfig.siteUrl).toString();
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'HealthAndBeautyBusiness',
+  name: siteConfig.businessName,
+  description,
+  telephone: `+${siteConfig.phone}`,
+  url: siteConfig.siteUrl,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: siteConfig.city,
+    addressRegion: siteConfig.region,
+    addressCountry: 'ES',
+  },
+  areaServed: siteConfig.serviceAreas.map((name) => ({
+    '@type': 'City',
+    name,
+  })),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: siteConfig.ratingValue,
+    reviewCount: siteConfig.reviewCount,
+    bestRating: 5,
+  },
+  priceRange: `${siteConfig.prices.sixtyMinutes}€–${siteConfig.prices.ninetyMinutes}€`,
+  openingHours: 'Mo-Su 09:00-22:00',
+  sameAs: [siteConfig.instagram, siteConfig.facebook],
+  founder: {
+    '@type': 'Person',
+    name: siteConfig.professionalName,
+  },
+  makesOffer: [
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Therapeutic Massage',
+        description:
+          "Everyone is different. That's why every massage is adapted to your needs, combining different techniques to offer a fully personalised treatment.",
+        areaServed: siteConfig.city,
+      },
+    },
+  ],
+};
+
+const faqStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: enFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} lang="en" canonicalPath="/en/" ogImage={ogImage}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqStructuredData)} />
+
+  <Header lang="en" />
+  <main id="contenido">
+    <Hero lang="en" />
+    <Testimonials lang="en" />
+    <About lang="en" />
+    <Service lang="en" />
+    <Pricing lang="en" />
+    <Benefits lang="en" />
+    <ServiceArea lang="en" />
+    <HowItWorks lang="en" />
+    <Gallery lang="en" />
+    <FAQ lang="en" />
+    <FinalCTA lang="en" />
+  </main>
+  <Footer lang="en" />
+</BaseLayout>

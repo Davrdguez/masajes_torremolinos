@@ -1,0 +1,42 @@
+---
+import { whatsappUrl } from '../config/site';
+import { enGallery } from '../config/en';
+import PhotoGallery from './PhotoGallery.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+interface Props {
+  lang?: 'es' | 'en';
+  photos?: { file: string; alt: string }[];
+}
+
+const defaultPhotos = [
+  { file: 'galeria-masaje-01.webp', alt: 'Iván realizando un masaje terapéutico a domicilio' },
+  { file: 'galeria-domicilio-04.webp', alt: 'Iván desplazándose con la camilla a una sesión a domicilio' },
+];
+
+const { lang = 'es', photos = defaultPhotos } = Astro.props;
+const isEs = lang === 'es';
+---
+
+<section id="galeria" class="section-space bg-cream" data-reveal>
+  <div class="container-shell grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+    <div>
+      <span class="eyebrow">{isEs ? 'Sesiones reales' : enGallery.eyebrow}</span>
+      <h2 class="section-title">
+        {isEs ? 'Así es un masaje a domicilio con Masajes del Tíbet.' : enGallery.heading}
+      </h2>
+      <p class="section-copy">
+        {
+          isEs
+            ? 'Cada sesión de masaje terapéutico se realiza en tu propia casa, en Torrevieja, La Mata, Guardamar del Segura, Orihuela Costa y La Zenia. Iván se desplaza con camilla profesional, aceites naturales y todo el material necesario para que solo tengas que relajarte.'
+            : enGallery.paragraph
+        }
+      </p>
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-cta="gallery" class="btn-primary mt-8">
+        <WhatsAppIcon size={20} />
+        {isEs ? 'Reservar por WhatsApp' : enGallery.cta}
+      </a>
+    </div>
+    <PhotoGallery photos={photos} />
+  </div>
+</section>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { siteConfig } from '../config/site';
+
+const title = `Política de cookies | ${siteConfig.businessName}`;
+const description = `Información sobre las cookies utilizadas en ${siteConfig.businessName}.`;
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <Header />
+  <main id="contenido" class="section-space pt-32">
+    <article class="container-shell max-w-3xl">
+      <span class="eyebrow">Cookies</span>
+      <h1 class="section-title">Política de cookies</h1>
+      <div class="mt-10 space-y-8 text-sm leading-7 text-ink/68">
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">¿Qué son las cookies?</h2>
+          <p class="mt-2">
+            Son pequeños archivos que se guardan en tu navegador al visitar una web. Se
+            usan para recordar tus preferencias o para entender cómo se utiliza el sitio.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Cookies que usamos</h2>
+          <p class="mt-2">
+            <strong>Necesarias:</strong> guardan tu decisión sobre esta misma ventana de
+            cookies para no volver a mostrártela. No requieren tu consentimiento.
+          </p>
+          <p class="mt-2">
+            <strong>Analíticas (Google Analytics):</strong> solo se activan si aceptas las
+            cookies en el aviso. Nos ayudan a entender cuántas personas visitan la web y
+            qué páginas resultan más útiles. Puedes rechazarlas sin que la web deje de
+            funcionar.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Cambiar tu preferencia</h2>
+          <p class="mt-2">
+            Puedes cambiar tu decisión en cualquier momento borrando los datos de este
+            sitio desde los ajustes de tu navegador; la próxima vez que entres volverá a
+            aparecer el aviso de cookies.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

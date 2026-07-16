@@ -1,0 +1,122 @@
+---
+import videoPoster from '../assets/ivan-uniforme.webp';
+import videoFile from '../assets/video-sesion-real.mp4';
+import { siteConfig, whatsappUrl } from '../config/site';
+import { enService } from '../config/en';
+import Icon from './Icon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+const tarifasHref = isEs ? '/#tarifas' : '/en/#tarifas';
+---
+
+<section id="servicio" class="section-space bg-ivory" data-reveal>
+  <div class="container-shell grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
+    <div>
+      <span class="eyebrow">{isEs ? 'Servicio' : enService.eyebrow}</span>
+      <h2 class="section-title">{isEs ? 'Masaje Terapéutico' : enService.heading}</h2>
+      <p class="mt-3 text-xs font-extrabold uppercase tracking-[0.12em] text-gold-soft">
+        {isEs ? 'Método exclusivo Masajes del Tíbet' : enService.subheading}
+      </p>
+      <p class="section-copy">
+        {
+          isEs
+            ? 'Cada persona es diferente. Por eso cada masaje se adapta a tus necesidades, combinando distintas técnicas para ofrecer un tratamiento totalmente personalizado.'
+            : enService.paragraph1
+        }
+      </p>
+      <p class="mt-4 max-w-2xl text-base leading-7 text-ink/66">
+        {
+          isEs
+            ? 'Un masaje pensado para aliviar la tensión acumulada, mejorar tu bienestar y ayudarte a desconectar del ritmo diario, siempre con una atención profesional y cercana. También conocido como masaje descontracturante, es ideal para aliviar contracturas y tensión muscular.'
+            : enService.paragraph2
+        }
+      </p>
+
+      <ul class="mt-8 flex flex-wrap gap-3" aria-label="Servicio">
+        <li class="flex items-baseline gap-2 rounded-md border border-forest/12 bg-cream px-5 py-3">
+          <span class="text-sm font-bold text-forest">{isEs ? '60 minutos' : `60 ${enService.minutesLabel}`}</span>
+          <span class="font-display text-xl text-gold-soft">{siteConfig.prices.sixtyMinutes} €</span>
+        </li>
+        <li class="flex items-baseline gap-2 rounded-md border border-forest/12 bg-cream px-5 py-3">
+          <span class="text-sm font-bold text-forest">{isEs ? '90 minutos' : `90 ${enService.minutesLabel}`}</span>
+          <span class="font-display text-xl text-gold-soft">{siteConfig.prices.ninetyMinutes} €</span>
+        </li>
+      </ul>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-cta="service" class="btn-primary">
+          <WhatsAppIcon size={20} />
+          {isEs ? 'Reservar por WhatsApp' : enService.ctaPrimary}
+        </a>
+        <a href={tarifasHref} class="btn-secondary">
+          {isEs ? 'Ver tarifas' : enService.ctaSecondary}
+          <Icon name="arrow" size={17} />
+        </a>
+      </div>
+    </div>
+
+    <div class="relative">
+      <span class="absolute -top-3 left-4 z-10 rounded-full bg-forest px-4 py-1.5 text-[0.65rem] font-extrabold uppercase tracking-[0.08em] text-champagne shadow-card">
+        {isEs ? 'Sesión real' : 'Real session'}
+      </span>
+      <video
+        id="service-video"
+        class="aspect-[4/5] w-full rounded-lg object-cover shadow-soft [&::-webkit-media-controls-overlay-play-button]:hidden"
+        poster={videoPoster.src}
+        controls
+        preload="none"
+        playsinline
+        aria-label={
+          isEs
+            ? 'Vídeo de una sesión de masaje terapéutico a domicilio con Masajes del Tíbet'
+            : 'Video of a home therapeutic massage session with Masajes del Tíbet'
+        }
+      >
+        <source src={videoFile} type="video/mp4" />
+      </video>
+      <button
+        id="service-video-play"
+        type="button"
+        class="absolute inset-0 grid place-items-center rounded-lg"
+        aria-label="Reproducir vídeo"
+      >
+        <span class="grid size-20 place-items-center rounded-full bg-gold/95 text-forest shadow-soft transition-transform hover:scale-105">
+          <svg
+            class="translate-x-0.5"
+            width="30"
+            height="30"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 4.5v15l13-7.5Z" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const video = document.querySelector<HTMLVideoElement>('#service-video');
+    const playButton = document.querySelector<HTMLButtonElement>('#service-video-play');
+    if (!video || !playButton) return;
+    playButton.addEventListener('click', () => {
+      video.play();
+    });
+    video.addEventListener('play', () => {
+      playButton.classList.add('hidden');
+    });
+  });
+</script>

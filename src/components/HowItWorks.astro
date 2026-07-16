@@ -1,37 +1,32 @@
 ---
+import { howItWorks } from '../config/site';
+import { enHowItWorks } from '../config/en';
 import Icon from './Icon.astro';
 
-const steps = [
-  {
-    icon: 'message',
-    title: 'Cuéntanos qué necesitas',
-    text: 'Escribe por WhatsApp, dinos tu zona y qué molestias quieres tratar.',
-  },
-  {
-    icon: 'calendar',
-    title: 'Confirma tu cita',
-    text: 'Acordamos duración, horario, dirección y precio antes de reservar.',
-  },
-  {
-    icon: 'home',
-    title: 'Relájate en casa',
-    text: 'Iván lleva camilla, aceites y todo el material para preparar la sesión.',
-  },
-] as const;
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+const steps = isEs ? howItWorks : enHowItWorks.steps;
 ---
 
-<section id="como-funciona" class="section-space bg-forest text-ivory">
+<section id="como-funciona" class="section-space bg-forest text-ivory" data-reveal>
   <div class="container-shell">
     <div class="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
       <div>
-        <span class="eyebrow !text-champagne">Cómo funciona</span>
+        <span class="eyebrow !text-champagne">{isEs ? 'Cómo funciona' : enHowItWorks.eyebrow}</span>
         <h2 class="mt-4 text-4xl font-medium leading-tight text-ivory md:text-5xl">
-          Cuidarte sin desplazamientos.
+          {isEs ? 'Cuidarte sin desplazamientos.' : enHowItWorks.heading}
         </h2>
       </div>
       <p class="max-w-2xl text-base leading-7 text-ivory/64">
-        Una reserva sencilla y una atención completamente personal. Tú eliges el momento;
-        nosotros llevamos el tratamiento hasta tu casa.
+        {
+          isEs
+            ? 'Una reserva sencilla y una atención completamente personal. Tú eliges el momento; nosotros llevamos el tratamiento hasta tu casa.'
+            : enHowItWorks.paragraph
+        }
       </p>
     </div>
 
@@ -44,7 +39,7 @@ const steps = [
               <span class="font-display text-3xl text-champagne/45">0{index + 1}</span>
             </div>
             <h3 class="mt-6 text-2xl font-medium text-ivory">{step.title}</h3>
-            <p class="mt-3 text-sm leading-6 text-ivory/58">{step.text}</p>
+            <p class="mt-3 text-sm leading-6 text-ivory/58">{step.description}</p>
           </article>
         ))
       }

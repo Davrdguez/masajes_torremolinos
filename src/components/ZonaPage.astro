@@ -1,0 +1,144 @@
+---
+import type { Zona } from '../content/zonas';
+import { blogPosts } from '../content/blog-posts';
+import { siteConfig, testimonials, whatsappUrlWithSuffix } from '../config/site';
+import FAQ from './FAQ.astro';
+import Icon from './Icon.astro';
+import PhotoGallery from './PhotoGallery.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+interface Props {
+  zona: Zona;
+  lang?: 'es' | 'en';
+}
+
+const { zona, lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+const content = isEs ? zona.es : zona.en;
+
+const whatsappZonaUrl = whatsappUrlWithSuffix(`- ${zona.name}.`);
+const relatedPost = zona.relatedBlogSlug ? blogPosts.find((post) => post.slug === zona.relatedBlogSlug) : undefined;
+const relatedPostHref = relatedPost ? `/blog/${relatedPost.slug}` : undefined;
+
+const zonasHref = isEs ? '/zonas' : '/en/zonas';
+const homeHref = isEs ? '/' : '/en/';
+const featuredTestimonials = testimonials.slice(0, 3);
+---
+
+<section class="section-space bg-cream pt-32" data-reveal>
+  <div class="container-shell">
+    <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-ink/50">
+      <a href={homeHref} class="hover:text-forest">{isEs ? 'Inicio' : 'Home'}</a>
+      <span aria-hidden="true">/</span>
+      <a href={zonasHref} class="hover:text-forest">{isEs ? 'Zonas' : 'Areas'}</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-forest">{zona.name}</span>
+    </nav>
+
+    <span class="eyebrow">{isEs ? 'Zona de servicio' : 'Service area'}</span>
+    <h1 class="section-title">{content.h1}</h1>
+    <p class="section-copy">{content.intro}</p>
+
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a
+        href={whatsappZonaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cta="zona_hero"
+        class="btn-primary"
+      >
+        <WhatsAppIcon size={20} />
+        {isEs ? 'Reservar por WhatsApp' : 'Book on WhatsApp'}
+      </a>
+      {
+        relatedPostHref && (
+          <a href={relatedPostHref} class="btn-secondary">
+            {isEs ? 'Leer más sobre el masaje terapéutico' : 'Read more about the therapeutic massage'}
+            <Icon name="arrow" size={17} />
+          </a>
+        )
+      }
+    </div>
+
+    <div class="mt-12">
+      <PhotoGallery photos={zona.photos} />
+    </div>
+  </div>
+</section>
+
+<section class="section-space bg-ivory" data-reveal>
+  <div class="container-shell">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="eyebrow before:hidden">{isEs ? 'Precios claros' : 'Clear pricing'}</span>
+      <h2 class="section-title">{isEs ? `Tarifas en ${zona.name}.` : `Pricing in ${zona.name}.`}</h2>
+    </div>
+    <div class="mx-auto mt-10 flex max-w-xl flex-wrap justify-center gap-4">
+      <div class="flex items-baseline gap-2 rounded-md border border-forest/12 bg-cream px-6 py-4">
+        <span class="text-sm font-bold text-forest">{isEs ? '60 minutos' : '60 minutes'}</span>
+        <span class="font-display text-xl text-gold-soft">{siteConfig.prices.sixtyMinutes} €</span>
+      </div>
+      <div class="flex items-baseline gap-2 rounded-md border border-forest/12 bg-cream px-6 py-4">
+        <span class="text-sm font-bold text-forest">{isEs ? '90 minutos' : '90 minutes'}</span>
+        <span class="font-display text-xl text-gold-soft">{siteConfig.prices.ninetyMinutes} €</span>
+      </div>
+    </div>
+    <p class="mt-6 text-center text-sm text-ink/60">
+      {
+        isEs
+          ? 'El precio se confirma siempre antes de cerrar la cita.'
+          : 'The price is always confirmed before booking.'
+      }
+    </p>
+  </div>
+</section>
+
+<section class="section-space bg-cream" data-reveal>
+  <div class="container-shell">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="eyebrow before:hidden">{isEs ? 'Opiniones reales' : 'Real reviews'}</span>
+      <h2 class="section-title">
+        {isEs ? 'La confianza se gana sesión a sesión.' : 'Trust is earned, one session at a time.'}
+      </h2>
+    </div>
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      {
+        featuredTestimonials.map((testimonial) => (
+          <figure class="rounded-lg border border-forest/10 bg-ivory p-6">
+            <div class="flex gap-1 text-gold" aria-label="5 de 5 estrellas">
+              {[1, 2, 3, 4, 5].map(() => <Icon name="star" size={14} strokeWidth={1.7} />)}
+            </div>
+            <blockquote class="mt-4 font-display text-lg leading-7 text-forest">
+              &ldquo;{testimonial.quote}&rdquo;
+            </blockquote>
+            <figcaption class="mt-5 border-t border-forest/10 pt-4">
+              <strong class="block text-sm">{testimonial.name}</strong>
+              <span class="mt-1 block text-xs text-ink/45">
+                {isEs ? testimonial.detail : 'Verified Google review'}
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<FAQ lang={lang} onlyIds={content.faqIds} />
+
+<section class="bg-olive py-16 text-ivory" data-reveal>
+  <div class="container-shell flex flex-col items-center gap-6 text-center">
+    <h2 class="text-3xl font-medium text-ivory md:text-4xl">
+      {isEs ? `Reserva tu masaje en ${zona.name}.` : `Book your massage in ${zona.name}.`}
+    </h2>
+    <a
+      href={whatsappZonaUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cta="zona_final"
+      class="btn-primary"
+    >
+      <WhatsAppIcon size={20} />
+      {isEs ? 'Reservar por WhatsApp' : 'Book on WhatsApp'}
+    </a>
+  </div>
+</section>

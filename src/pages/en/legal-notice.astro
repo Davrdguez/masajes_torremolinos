@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { siteConfig } from '../../config/site';
+
+const title = `Legal Notice | ${siteConfig.businessName}`;
+const description = `Legal information for ${siteConfig.businessName}.`;
+---
+
+<BaseLayout title={title} description={description} lang="en" noindex canonicalPath="/en/legal-notice/">
+  <Header lang="en" />
+  <main id="contenido" class="section-space pt-32">
+    <article class="container-shell max-w-3xl">
+      <span class="eyebrow">Legal information</span>
+      <h1 class="section-title">Legal Notice</h1>
+      <div class="mt-10 space-y-8 text-sm leading-7 text-ink/68">
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Owner details</h2>
+          <p class="mt-2">
+            Owner: {siteConfig.professionalName}<br />
+            Trading name: {siteConfig.businessName}<br />
+            Area of activity: {siteConfig.city}, Alicante<br />
+            Phone: {siteConfig.phoneDisplay}
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Purpose</h2>
+          <p class="mt-2">
+            This website provides information about home massage services and allows you
+            to request a booking. Its content is for information purposes only and does
+            not replace diagnosis or treatment by a healthcare professional.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Liability</h2>
+          <p class="mt-2">
+            Users agree to use the site lawfully. The owner is not responsible for
+            interruptions beyond their control or misuse of the information published.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <Footer lang="en" />
+</BaseLayout>

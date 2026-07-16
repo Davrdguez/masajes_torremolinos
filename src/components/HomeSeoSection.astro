@@ -1,0 +1,92 @@
+---
+import { whatsappUrl } from '../config/site';
+import Icon from './Icon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const photos = [
+  {
+    src: '/WhatsApp%20Image%202026-07-06%20at%2020.20.35.jpeg',
+    alt: 'Masaje terapeutico a domicilio en Torrevieja',
+    className: 'col-span-2 sm:col-span-1 sm:row-span-2',
+    imageClass: 'aspect-[4/5] sm:h-full',
+  },
+  {
+    src: '/WhatsApp%20Image%202026-07-08%20at%2011.19.31.jpeg',
+    alt: 'Material profesional de masaje a domicilio preparado en Torrevieja',
+    className: 'col-span-1',
+    imageClass: 'aspect-[4/5] sm:aspect-[3/2]',
+  },
+  {
+    src: '/WhatsApp%20Image%202026-07-08%20at%2011.19.32.jpeg',
+    alt: 'Masajista a domicilio desplazandose por hoteles de Torrevieja',
+    className: 'col-span-1',
+    imageClass: 'aspect-[4/5] sm:aspect-[3/2]',
+  },
+];
+---
+
+<section id="masaje-domicilio-torrevieja" class="section-space bg-cream" data-reveal>
+  <div class="container-shell grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
+    <div>
+      <span class="eyebrow">Servicio local</span>
+      <h2 class="section-title">Masaje a domicilio en hoteles, apartamentos y viviendas de Torrevieja.</h2>
+      <p class="section-copy">
+        Si buscas un masajista a domicilio en Torrevieja, Iv&aacute;n se desplaza con camilla, aceites y todo
+        el material necesario para preparar una sesi&oacute;n profesional en tu alojamiento, residencia o apartamento
+        vacacional.
+      </p>
+      <p class="mt-5 max-w-2xl text-base leading-7 text-ink/66">
+        El servicio est&aacute; pensado para personas con tensi&oacute;n muscular, contracturas, piernas cansadas o
+        molestias acumuladas por trabajo, deporte o viaje. Antes de empezar se revisa qu&eacute; necesitas para adaptar
+        la presi&oacute;n, la duraci&oacute;n y las zonas de trabajo.
+      </p>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-3" aria-label="Ventajas del masaje a domicilio">
+        <article class="border-t border-forest/14 pt-5">
+          <Icon name="pin" size={25} strokeWidth={1.6} class="text-gold-soft" />
+          <h3 class="mt-4 text-base font-bold leading-6 text-forest">Hoteles y apartamentos</h3>
+          <p class="mt-2 text-sm leading-6 text-ink/58">Atenci&oacute;n en alojamientos tur&iacute;sticos, viviendas y residencias.</p>
+        </article>
+        <article class="border-t border-forest/14 pt-5">
+          <Icon name="body" size={25} strokeWidth={1.6} class="text-gold-soft" />
+          <h3 class="mt-4 text-base font-bold leading-6 text-forest">Trabajo personalizado</h3>
+          <p class="mt-2 text-sm leading-6 text-ink/58">Masaje terap&eacute;utico y descontracturante seg&uacute;n tu caso.</p>
+        </article>
+        <article class="border-t border-forest/14 pt-5">
+          <Icon name="clock" size={25} strokeWidth={1.6} class="text-gold-soft" />
+          <h3 class="mt-4 text-base font-bold leading-6 text-forest">Reserva directa</h3>
+          <p class="mt-2 text-sm leading-6 text-ink/58">Disponibilidad todos los d&iacute;as de 9:00 a 22:00.</p>
+        </article>
+      </div>
+
+      <p class="mt-7 max-w-2xl text-sm leading-6 text-ink/58">
+        Tambi&eacute;n puedes reservar masaje a domicilio en
+        <a href="/zonas/la-mata/" class="font-bold text-gold-soft hover:text-forest">La Mata</a>,
+        <a href="/zonas/guardamar-del-segura/" class="font-bold text-gold-soft hover:text-forest">Guardamar del Segura</a>,
+        <a href="/zonas/orihuela-costa/" class="font-bold text-gold-soft hover:text-forest">Orihuela Costa</a> y
+        <a href="/zonas/la-zenia/" class="font-bold text-gold-soft hover:text-forest">La Zenia</a>.
+      </p>
+
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-cta="home_seo" class="btn-primary mt-8">
+        <WhatsAppIcon size={20} />
+        Reservar por WhatsApp
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 lg:pr-16 2xl:pr-0">
+      {
+        photos.map((photo) => (
+          <figure class:list={['overflow-hidden rounded-lg shadow-soft', photo.className]}>
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              loading="lazy"
+              decoding="async"
+              class:list={['size-full w-full object-cover', photo.imageClass]}
+            />
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

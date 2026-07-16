@@ -1,25 +1,37 @@
 ---
 import '../styles/global.css';
+import CookieBanner from '../components/CookieBanner.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { siteConfig } from '../config/site';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  /** Path of the equivalent page in the other language, e.g. "/en/zonas/la-zenia/" when lang="es". Defaults to the homepage of each language for pages with no translation counterpart. */
+  alternatePath?: { es: string; en: string };
   noindex?: boolean;
+  lang?: 'es' | 'en';
+  ogImage?: string;
 }
 
 const {
   title,
   description,
   canonicalPath = Astro.url.pathname,
+  alternatePath = { es: '/', en: '/en/' },
   noindex = false,
+  lang = 'es',
+  ogImage,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? Astro.url);
+const alternateEs = new URL(alternatePath.es, Astro.site ?? Astro.url);
+const alternateEn = new URL(alternatePath.en, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,15 +40,20 @@ const canonicalUrl = new URL(canonicalPath, Astro.site ?? Astro.url);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={alternateEs} />
+    <link rel="alternate" hreflang="en" href={alternateEn} />
+    <link rel="alternate" hreflang="x-default" href={alternateEs} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="Masajes del Tíbet" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta property="og:site_name" content={siteConfig.businessName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content="summary_large_image" />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
     <title>{title}</title>
   </head>
   <body>
@@ -44,8 +61,55 @@ const canonicalUrl = new URL(canonicalPath, Astro.site ?? Astro.url);
       href="#contenido"
       class="fixed left-4 top-4 z-[100] -translate-y-24 rounded bg-champagne px-5 py-3 text-sm font-bold text-forest transition-transform focus:translate-y-0"
     >
-      Saltar al contenido
+      {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
     </a>
     <slot />
+    <WhatsAppButton lang={lang} />
+    <CookieBanner lang={lang} />
   </body>
 </html>
+
+<script>
+  document.addEventListener('click', (event) => {
+    if (typeof (window as any).gtag !== 'function') return;
+    const target = (event.target as Element | null)?.closest?.('a[href^="https://wa.me/"]') as
+      | HTMLAnchorElement
+      | undefined;
+    if (!target) return;
+    const section = target.closest('section[id]');
+    const location =
+      target.dataset.cta ??
+      section?.id ??
+      (target.closest('header') ? 'header' : target.closest('footer') ? 'footer' : 'unknown');
+    (window as any).gtag('event', 'whatsapp_click', {
+      cta_location: location,
+      link_text: target.textContent?.trim().replace(/\s+/g, ' ') ?? '',
+      page_path: window.location.pathname,
+    });
+  });
+</script>
+
+<script>
+  const revealAll = () => {
+    const items = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)');
+    if (!items.length) return;
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' },
+    );
+    items.forEach((item) => observer.observe(item));
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', revealAll, { once: true });
+  } else {
+    revealAll();
+  }
+</script>

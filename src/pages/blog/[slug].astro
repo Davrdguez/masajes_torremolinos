@@ -1,0 +1,85 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { blogPosts } from '../../content/blog-posts';
+import { siteConfig, whatsappUrl } from '../../config/site';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/*', { eager: true });
+const heroImage = images[`../../assets/${post.asset}`]?.default;
+
+const canonicalPath = `/blog/${post.slug}/`;
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+
+let ogImage: string | undefined;
+if (heroImage) {
+  const ogImageResult = await getImage({ src: heroImage, width: 1200, height: 630, format: 'webp' });
+  ogImage = new URL(ogImageResult.src, siteConfig.siteUrl).toString();
+}
+
+const blogPostingSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.h1,
+  description: post.metaDescription,
+  ...(ogImage && { image: ogImage }),
+  author: {
+    '@type': 'Person',
+    name: siteConfig.professionalName,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.businessName,
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+};
+---
+
+<BaseLayout title={post.metaTitle} description={post.metaDescription} canonicalPath={canonicalPath} ogImage={ogImage}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
+  <Header />
+  <main id="contenido" class="section-space pt-32">
+    <article class="container-shell max-w-3xl">
+      <span class="eyebrow">Blog</span>
+      <h1 class="section-title">{post.h1}</h1>
+
+      {
+        heroImage && (
+          <Image
+            src={heroImage}
+            alt={post.heroImageAlt}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 1023px) 100vw, 768px"
+            format="webp"
+            class="mt-8 aspect-video w-full rounded-lg object-cover shadow-soft"
+          />
+        )
+      }
+
+      <div
+        class="mt-10 max-w-none text-base leading-7 text-ink/68 [&_a]:font-bold [&_a]:text-gold-soft [&_a]:underline hover:[&_a]:text-forest [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-forest [&_h2:first-child]:mt-0 [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-forest [&_li]:mt-1 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5"
+        set:html={post.bodyHtml}
+      />
+
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-cta="blog_post" class="btn-primary mt-10">
+        <WhatsAppIcon size={20} />
+        Reservar por WhatsApp
+      </a>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

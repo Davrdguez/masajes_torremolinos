@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  photos: { file: string; alt: string }[];
+  class?: string;
+}
+
+const { photos, class: className = '' } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/*', { eager: true });
+const resolved = photos
+  .map((photo) => ({ ...photo, image: images[`../assets/${photo.file}`]?.default }))
+  .filter((photo) => Boolean(photo.image));
+---
+
+{
+  resolved.length > 0 && (
+    <div class:list={['grid grid-cols-2 gap-4', className]}>
+      {resolved.map((photo, index) => (
+        <button
+          type="button"
+          class:list={['photo-gallery-item block w-full', index % 2 === 1 && 'mt-8']}
+          data-index={index}
+        >
+          <Image
+            src={photo.image}
+            alt={photo.alt}
+            widths={[280, 400]}
+            sizes="(max-width: 1023px) 45vw, 20vw"
+            format="webp"
+            class="aspect-[4/5] w-full rounded-lg object-cover shadow-soft transition-transform hover:scale-[1.02]"
+          />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+{
+  resolved.length > 0 && (
+    <dialog class="photo-gallery-dialog m-auto max-w-3xl rounded-lg bg-transparent p-0 backdrop:bg-forest-dark/90">
+      <form method="dialog" class="relative">
+        <button
+          type="submit"
+          class="absolute -top-3 -right-3 z-10 grid size-9 place-items-center rounded-full bg-ivory text-forest shadow-card"
+          aria-label="Cerrar"
+        >
+          &times;
+        </button>
+        <img class="photo-gallery-dialog-img max-h-[85svh] w-full rounded-lg object-contain" src="" alt="" />
+      </form>
+    </dialog>
+  )
+}
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('.photo-gallery-item').forEach((button) => {
+      button.addEventListener('click', () => {
+        const wrapper = button.closest('div');
+        const dialog = wrapper?.parentElement?.querySelector<HTMLDialogElement>('.photo-gallery-dialog');
+        const img = button.querySelector('img');
+        const dialogImg = dialog?.querySelector<HTMLImageElement>('.photo-gallery-dialog-img');
+        if (!dialog || !img || !dialogImg) return;
+        dialogImg.src = img.currentSrc || img.src;
+        dialogImg.alt = img.alt;
+        dialog.showModal();
+      });
+    });
+  });
+</script>

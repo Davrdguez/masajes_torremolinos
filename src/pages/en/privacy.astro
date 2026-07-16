@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import { siteConfig } from '../../config/site';
+
+const title = `Privacy | ${siteConfig.businessName}`;
+const description = `Privacy policy for ${siteConfig.businessName}.`;
+---
+
+<BaseLayout title={title} description={description} lang="en" noindex canonicalPath="/en/privacy/">
+  <Header lang="en" />
+  <main id="contenido" class="section-space pt-32">
+    <article class="container-shell max-w-3xl">
+      <span class="eyebrow">Data protection</span>
+      <h1 class="section-title">Privacy Policy</h1>
+      <div class="mt-10 space-y-8 text-sm leading-7 text-ink/68">
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Data controller</h2>
+          <p class="mt-2">
+            {siteConfig.professionalName}, data controller for {siteConfig.businessName}.
+            Contact: {siteConfig.phoneDisplay}.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Data processed</h2>
+          <p class="mt-2">
+            When you contact us on WhatsApp, the details you provide are used to respond
+            to your enquiry, manage your appointment and provide the requested service.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">Retention and rights</h2>
+          <p class="mt-2">
+            Data is kept only for as long as necessary to manage the professional
+            relationship and meet legal obligations. You can request access,
+            rectification, deletion or objection using the phone number provided.
+          </p>
+        </section>
+        <section>
+          <h2 class="font-sans text-lg font-bold text-forest">External services</h2>
+          <p class="mt-2">
+            By using the booking button, you access WhatsApp, an external service subject
+            to its own terms and privacy policy.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <Footer lang="en" />
+</BaseLayout>
