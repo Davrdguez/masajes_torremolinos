@@ -19,6 +19,7 @@ export const siteConfig = {
   prices: {
     sixtyMinutes: 50,
     ninetyMinutes: 70,
+    travelFee: 10,
   },
   serviceAreas: [
     'Torrevieja',
@@ -175,7 +176,7 @@ export const faqs = [
     id: 'pricing',
     question: '¿Cuánto cuesta un masaje a domicilio en Torrevieja?',
     answer:
-      'El masaje terapéutico cuesta 50 € por 60 minutos o 70 € por 90 minutos. El precio se confirma siempre antes de cerrar la cita.',
+      'El masaje terapéutico cuesta 50 € por 60 minutos o 70 € por 90 minutos, más 10 € de desplazamiento. El precio se confirma siempre antes de cerrar la cita.',
   },
   {
     id: 'contraindications',

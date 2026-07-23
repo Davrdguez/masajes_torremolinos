@@ -68,6 +68,7 @@ export const enPricing = {
   minutesLabel: 'minutes',
   card60Description: 'Perfect for a first session or to focus on your most recent tension.',
   card90Description: 'The most complete treatment, unhurried, for deep, thorough work.',
+  travelFee: '+ €10 travel fee',
   badge: 'Most complete',
   cta: 'Book now',
   helpTitle: 'Not sure which to choose?',
@@ -190,7 +191,7 @@ export const enFaqs = [
   {
     id: 'pricing',
     question: 'How much does a home massage in Torrevieja cost?',
-    answer: 'The therapeutic massage costs €50 for 60 minutes or €70 for 90 minutes. The price is always confirmed before booking.',
+    answer: 'The therapeutic massage costs €50 for 60 minutes or €70 for 90 minutes, plus a €10 travel fee. The price is always confirmed before booking.',
   },
   {
     id: 'contraindications',

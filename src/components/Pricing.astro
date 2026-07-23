@@ -41,6 +41,9 @@ const whatsapp90 = whatsappUrlWithSuffix('- Masaje Terapéutico (90 minutos).');
         <p class="mt-5 font-display text-6xl leading-none text-forest">
           {siteConfig.prices.sixtyMinutes}<span class="ml-1 text-3xl text-gold-soft">€</span>
         </p>
+        <p class="mt-1 text-xs font-semibold text-ink/45">
+          {isEs ? `+ ${siteConfig.prices.travelFee} € de desplazamiento` : enPricing.travelFee}
+        </p>
         <p class="mt-5 text-sm leading-6 text-ink/60">
           {isEs ? 'Ideal para una primera sesión o para centrarte en la tensión más reciente.' : enPricing.card60Description}
         </p>
@@ -68,6 +71,9 @@ const whatsapp90 = whatsappUrlWithSuffix('- Masaje Terapéutico (90 minutos).');
         <h3 class="mt-6 text-2xl font-medium text-ivory">{isEs ? '90 minutos' : `90 ${enPricing.minutesLabel}`}</h3>
         <p class="mt-5 font-display text-6xl leading-none text-ivory">
           {siteConfig.prices.ninetyMinutes}<span class="ml-1 text-3xl text-champagne">€</span>
+        </p>
+        <p class="mt-1 text-xs font-semibold text-ivory/50">
+          {isEs ? `+ ${siteConfig.prices.travelFee} € de desplazamiento` : enPricing.travelFee}
         </p>
         <p class="mt-5 text-sm leading-6 text-ivory/60">
           {isEs ? 'El tratamiento más completo, sin prisas, para trabajar a fondo.' : enPricing.card90Description}

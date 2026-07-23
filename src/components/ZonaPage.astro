@@ -82,7 +82,10 @@ const featuredTestimonials = testimonials.slice(0, 3);
         <span class="font-display text-xl text-gold-soft">{siteConfig.prices.ninetyMinutes} €</span>
       </div>
     </div>
-    <p class="mt-6 text-center text-sm text-ink/60">
+    <p class="mt-4 text-center text-xs font-semibold text-ink/45">
+      {isEs ? `+ ${siteConfig.prices.travelFee} € de desplazamiento` : `+ €${siteConfig.prices.travelFee} travel fee`}
+    </p>
+    <p class="mt-2 text-center text-sm text-ink/60">
       {
         isEs
           ? 'El precio se confirma siempre antes de cerrar la cita.'

@@ -17,6 +17,7 @@ interface Props {
   size?: number;
   strokeWidth?: number;
   class?: string;
+  fill?: string;
 }
 
 const {
@@ -24,6 +25,7 @@ const {
   size = 24,
   strokeWidth = 1.8,
   class: className = '',
+  fill = 'none',
 } = Astro.props;
 
 const icons: Record<Props['name'], string> = {
@@ -59,7 +61,7 @@ const icons: Record<Props['name'], string> = {
   width={size}
   height={size}
   viewBox="0 0 24 24"
-  fill="none"
+  fill={fill}
   stroke="currentColor"
   stroke-width={strokeWidth}
   stroke-linecap="round"
