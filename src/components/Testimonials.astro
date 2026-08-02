@@ -15,7 +15,7 @@ const isEs = lang === 'es';
   <div class="container-shell">
     <div class="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
       <div>
-        <span class="eyebrow">{isEs ? 'Opiniones reales' : enReviews.eyebrow}</span>
+        <span class="eyebrow">{isEs ? 'Opiniones en Google' : enReviews.eyebrow}</span>
         <h2 class="section-title">{isEs ? 'La confianza se gana sesión a sesión.' : enReviews.heading}</h2>
       </div>
       <div class="border-l border-gold/45 pl-6">
@@ -68,7 +68,7 @@ const isEs = lang === 'es';
               <strong class="block text-sm">{testimonial.name}</strong>
               <span class="mt-1 flex items-center gap-1.5 text-xs text-ink/45">
                 <Icon name="check" size={12} strokeWidth={2.5} class="text-gold-soft" />
-                {isEs ? testimonial.detail : 'Verified Google review'}
+                {isEs ? testimonial.detail : 'Google review'}
               </span>
             </figcaption>
           </figure>

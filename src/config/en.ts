@@ -23,7 +23,7 @@ export const enHero = {
 } as const;
 
 export const enReviews = {
-  eyebrow: 'Real reviews',
+  eyebrow: 'Google reviews',
   heading: 'Trust is earned, one session at a time.',
   googleLabel: 'Google reviews',
   ctaLink: 'See all reviews on Google Maps',

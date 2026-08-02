@@ -11,9 +11,10 @@ export const siteConfig = {
   siteUrl: 'https://masajesdeltibet.com',
   instagram: 'https://www.instagram.com/masajesdeltibet?igsh=czZmZW83MjJhYW42&utm_source=qr',
   facebook: 'https://www.facebook.com/share/18u7S9iKqg/?mibextid=wwXIfr',
-  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Masajes+del+T%C3%ADbet+Torrevieja',
+  googleMapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Masajes+del+T%C3%ADbet&query_place_id=ChIJgTL7CM6rYw0R61g9l2f3XEU',
   experience: 'Más de 20 años de experiencia',
-  reviewCount: 140,
+  reviewCount: 151,
   ratingValue: 4.9,
   ga4MeasurementId: 'G-4Q3XCL1DLF',
   prices: {
@@ -56,28 +57,28 @@ export const testimonials = [
   {
     quote: 'Excelente me quito todos los dolores y me relajo mucho',
     name: 'Jhan Chara',
-    detail: 'Reseña verificada en Google',
+    detail: 'Reseña en Google',
   },
   {
     quote:
       'Una experiencia muy gratificante, Iván súper profesional y muy atento a mis indicaciones…',
     name: 'Ana Pacheco Lopez D.',
-    detail: 'Reseña verificada en Google',
+    detail: 'Reseña en Google',
   },
   {
     quote: 'Recomiendo el masaje con Iván, buen profesional',
     name: 'Raquel Sánchez',
-    detail: 'Reseña verificada en Google',
+    detail: 'Reseña en Google',
   },
   {
     quote: 'Si son muy buenos los garantizo',
     name: 'Sandra Patricia M.',
-    detail: 'Reseña verificada en Google',
+    detail: 'Reseña en Google',
   },
   {
     quote: 'Yo me hice un masaje con Iván y es un excelente masajista, son masajes relajantes…',
     name: 'Martha Valencia',
-    detail: 'Reseña verificada en Google',
+    detail: 'Reseña en Google',
   },
 ] as const;
 
