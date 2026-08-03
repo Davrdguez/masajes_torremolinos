@@ -2,6 +2,7 @@
 import type { Zona } from '../content/zonas';
 import { blogPosts } from '../content/blog-posts';
 import { siteConfig, testimonials, whatsappUrlWithSuffix } from '../config/site';
+import { enPricing, enReviews } from '../config/en';
 import FAQ from './FAQ.astro';
 import Icon from './Icon.astro';
 import PhotoGallery from './PhotoGallery.astro';
@@ -83,7 +84,7 @@ const featuredTestimonials = testimonials.slice(0, 3);
       </div>
     </div>
     <p class="mt-4 text-center text-xs font-semibold text-ink/45">
-      {isEs ? `+ ${siteConfig.prices.travelFee} € de desplazamiento` : `+ €${siteConfig.prices.travelFee} travel fee`}
+      {isEs ? siteConfig.prices.travelNote : enPricing.travelNote}
     </p>
     <p class="mt-2 text-center text-sm text-ink/60">
       {
@@ -100,7 +101,7 @@ const featuredTestimonials = testimonials.slice(0, 3);
     <div class="mx-auto max-w-2xl text-center">
       <span class="eyebrow before:hidden">{isEs ? 'Opiniones en Google' : 'Google reviews'}</span>
       <h2 class="section-title">
-        {isEs ? 'La confianza se gana sesión a sesión.' : 'Trust is earned, one session at a time.'}
+        {isEs ? 'La confianza se gana sesión a sesión.' : enReviews.heading}
       </h2>
     </div>
     <div class="mt-10 grid gap-4 md:grid-cols-3">

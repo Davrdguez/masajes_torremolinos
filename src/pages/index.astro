@@ -19,7 +19,7 @@ import Testimonials from '../components/Testimonials.astro';
 import { faqs, siteConfig } from '../config/site';
 
 const title = `Masajista en ${siteConfig.city} | Masaje a domicilio | ${siteConfig.businessName}`;
-const description = `Masajista profesional a domicilio en ${siteConfig.city}, La Mata, Guardamar del Segura y Orihuela Costa. Masaje terapéutico y descontracturante desde ${siteConfig.prices.sixtyMinutes}€, con más de 20 años de experiencia.`;
+const description = `Masajista profesional a domicilio en ${siteConfig.city}, Playa de San Juan, San Vicente del Raspeig y El Campello. Masaje terapéutico y descontracturante desde ${siteConfig.prices.sixtyMinutes}€, con más de 20 años de experiencia.`;
 
 const ogImageResult = await getImage({ src: heroImage, width: 1200, height: 630, format: 'webp' });
 const ogImage = new URL(ogImageResult.src, siteConfig.siteUrl).toString();

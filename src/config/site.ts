@@ -2,12 +2,12 @@ export const siteConfig = {
   businessName: 'Masajes del Tíbet',
   shortName: 'Masajes del Tíbet',
   professionalName: 'Iván Sánchez',
-  city: 'Torrevieja',
+  city: 'Alicante',
   region: 'Alicante',
   phone: '34625118888',
   phoneDisplay: '625 11 88 88',
   availability: 'Todos los días · 9:00–22:00',
-  topbarLocation: 'Torrevieja y alrededores',
+  topbarLocation: 'Alicante y alrededores',
   siteUrl: 'https://masajesdeltibet.com',
   instagram: 'https://www.instagram.com/masajesdeltibet?igsh=czZmZW83MjJhYW42&utm_source=qr',
   facebook: 'https://www.facebook.com/share/18u7S9iKqg/?mibextid=wwXIfr',
@@ -18,18 +18,21 @@ export const siteConfig = {
   ratingValue: 4.9,
   ga4MeasurementId: 'G-4Q3XCL1DLF',
   prices: {
-    sixtyMinutes: 50,
-    ninetyMinutes: 70,
-    travelFee: 10,
+    sixtyMinutes: 60,
+    ninetyMinutes: 80,
+    travelNote: 'Desplazamiento incluido en Alicante ciudad. Consultar otras zonas.',
   },
   serviceAreas: [
-    'Torrevieja',
-    'La Mata',
-    'Guardamar del Segura',
-    'Orihuela Costa',
-    'La Zenia',
-    'Punta Prima',
-    'Ciudad Quesada',
+    'Alicante',
+    'Playa de San Juan',
+    'Cabo de las Huertas',
+    'Albufereta',
+    'Vistahermosa',
+    'Sant Joan d’Alacant',
+    'El Campello',
+    'San Vicente del Raspeig',
+    'Mutxamel',
+    'Urbanova',
   ],
 } as const;
 
@@ -165,7 +168,7 @@ export const faqs = [
     id: 'areas',
     question: '¿En qué zonas está disponible?',
     answer:
-      'El servicio cubre Torrevieja, La Mata, Guardamar del Segura, Orihuela Costa, La Zenia, Punta Prima y Ciudad Quesada. Si tu zona no aparece, consúltame sin compromiso.',
+      'El servicio cubre Alicante, Playa de San Juan, Cabo de las Huertas, Albufereta, Vistahermosa, Sant Joan d’Alacant, El Campello, San Vicente del Raspeig, Mutxamel y Urbanova. Si tu zona no aparece, consúltame sin compromiso.',
   },
   {
     id: 'booking',
@@ -175,9 +178,9 @@ export const faqs = [
   },
   {
     id: 'pricing',
-    question: '¿Cuánto cuesta un masaje a domicilio en Torrevieja?',
+    question: '¿Cuánto cuesta un masaje a domicilio en Alicante?',
     answer:
-      'El masaje terapéutico cuesta 50 € por 60 minutos o 70 € por 90 minutos, más 10 € de desplazamiento. El precio se confirma siempre antes de cerrar la cita.',
+      'El masaje terapéutico cuesta 60 € por 60 minutos o 80 € por 90 minutos. El desplazamiento está incluido dentro de Alicante ciudad; para otras zonas, consúltame el desplazamiento antes de reservar. El precio se confirma siempre antes de cerrar la cita.',
   },
   {
     id: 'contraindications',
@@ -193,8 +196,8 @@ export const faqs = [
   },
   {
     id: 'nearby-areas',
-    question: '¿Trabajáis en La Mata, Guardamar u Orihuela Costa?',
+    question: '¿Trabajáis en Playa de San Juan, San Vicente o El Campello?',
     answer:
-      'Sí, ofrezco masajes a domicilio en La Mata, Guardamar del Segura y Orihuela Costa, además de en Torrevieja, La Zenia, Punta Prima y Ciudad Quesada.',
+      'Sí, ofrezco masajes a domicilio en Playa de San Juan, San Vicente del Raspeig y El Campello, además de en Alicante, Cabo de las Huertas, Albufereta, Vistahermosa, Sant Joan d’Alacant, Mutxamel y Urbanova.',
   },
 ] as const;

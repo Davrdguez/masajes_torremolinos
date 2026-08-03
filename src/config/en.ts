@@ -11,8 +11,8 @@ export const enNav = {
 } as const;
 
 export const enHero = {
-  eyebrow: 'Professional mobile massage therapist in Torrevieja and the surrounding area',
-  h1: 'Restore your wellbeing without leaving home',
+  eyebrow: 'Home massages in Alicante · Over 20 years of experience',
+  h1: 'Massage therapist at home in Alicante',
   subtitle:
     'Enjoy a professional massage in the comfort of your home, with a treatment fully tailored to your needs. Over 20 years of experience.',
   whatsappCta: 'Book on WhatsApp',
@@ -33,9 +33,9 @@ export const enAbout = {
   eyebrow: 'About me',
   heading: "Hi, I'm Iván Sánchez.",
   paragraphs: [
-    "I'm a professional massage therapist with over 20 years of experience, specialising in at-home therapeutic massage.",
-    "My approach is close, professional and completely personalised. Every session is adapted to each person's needs to offer a quality experience in the comfort of their own home.",
-    'I bring all the equipment needed, so all you have to do is relax and enjoy the treatment. My goal is to help you feel better from the very first session.',
+    'Masajes del Tíbet is a professional home massage service in Alicante with over 20 years of experience, specialising in therapeutic, deep-tissue, relaxing and sports massage.',
+    'A personalised service to relieve muscle knots, back pain, neck tension, stress and muscle overload, adapting every session to each client’s needs.',
+    'I bring a professional massage table, quality oils and all the equipment needed to your home in Alicante and nearby areas, for a comfortable, professional, top-quality experience.',
   ],
   bullets: [
     'Personalised initial assessment',
@@ -68,7 +68,7 @@ export const enPricing = {
   minutesLabel: 'minutes',
   card60Description: 'Perfect for a first session or to focus on your most recent tension.',
   card90Description: 'The most complete treatment, unhurried, for deep, thorough work.',
-  travelFee: '+ €10 travel fee',
+  travelNote: 'Travel included within Alicante city. Ask about other areas.',
   badge: 'Most complete',
   cta: 'Book now',
   helpTitle: 'Not sure which to choose?',
@@ -110,9 +110,9 @@ export const enBenefits = {
 
 export const enAreas = {
   eyebrow: 'Areas I cover',
-  heading: 'Home massage service in Torrevieja and the surrounding area.',
+  heading: 'Home massages in Alicante with over 20 years of experience',
   paragraph:
-    'I offer home massages in La Mata, Guardamar del Segura and Orihuela Costa, as well as the rest of Torrevieja and the surrounding area. Iván brings the massage table, oils and all the equipment needed. Just prepare a comfortable space and let your session begin.',
+    'I offer home massages in Playa de San Juan, San Vicente del Raspeig and El Campello, as well as the rest of Alicante and the surrounding area. Iván brings the massage table, oils and all the equipment needed. Just prepare a comfortable space and let your session begin.',
   note: "If your area isn't listed, just ask — no obligation.",
   cta: 'Ask about my area',
   boxHeading: 'Everything set up for you',
@@ -153,7 +153,7 @@ export const enGallery = {
   eyebrow: 'Real sessions',
   heading: 'This is what a home massage with Masajes del Tíbet looks like.',
   paragraph:
-    'Every therapeutic massage session takes place in your own home, in Torrevieja, La Mata, Guardamar del Segura, Orihuela Costa and La Zenia. Iván brings a professional massage table, natural oils and everything needed, so all you have to do is relax.',
+    'Every therapeutic massage session takes place in your own home, in Alicante, Playa de San Juan, San Vicente del Raspeig, El Campello and Sant Joan d’Alacant. Iván brings a professional massage table, natural oils and everything needed, so all you have to do is relax.',
   cta: 'Book on WhatsApp',
 } as const;
 
@@ -180,7 +180,7 @@ export const enFaqs = [
     id: 'areas',
     question: 'Which areas do you cover?',
     answer:
-      "The service covers Torrevieja, La Mata, Guardamar del Segura, Orihuela Costa, La Zenia, Punta Prima and Ciudad Quesada. If your area isn't listed, just ask — no obligation.",
+      "The service covers Alicante, Playa de San Juan, Cabo de las Huertas, Albufereta, Vistahermosa, Sant Joan d’Alacant, El Campello, San Vicente del Raspeig, Mutxamel and Urbanova. If your area isn't listed, just ask — no obligation.",
   },
   {
     id: 'booking',
@@ -190,8 +190,8 @@ export const enFaqs = [
   },
   {
     id: 'pricing',
-    question: 'How much does a home massage in Torrevieja cost?',
-    answer: 'The therapeutic massage costs €50 for 60 minutes or €70 for 90 minutes, plus a €10 travel fee. The price is always confirmed before booking.',
+    question: 'How much does a home massage in Alicante cost?',
+    answer: 'The therapeutic massage costs €60 for 60 minutes or €80 for 90 minutes. Travel is included within Alicante city; for other areas, ask about the travel fee before booking. The price is always confirmed before booking.',
   },
   {
     id: 'contraindications',
@@ -207,9 +207,9 @@ export const enFaqs = [
   },
   {
     id: 'nearby-areas',
-    question: 'Do you work in La Mata, Guardamar or Orihuela Costa?',
+    question: 'Do you work in Playa de San Juan, San Vicente or El Campello?',
     answer:
-      'Yes, I offer home massages in La Mata, Guardamar del Segura and Orihuela Costa, as well as Torrevieja, La Zenia, Punta Prima and Ciudad Quesada.',
+      'Yes, I offer home massages in Playa de San Juan, San Vicente del Raspeig and El Campello, as well as Alicante, Cabo de las Huertas, Albufereta, Vistahermosa, Sant Joan d’Alacant, Mutxamel and Urbanova.',
   },
 ] as const;
 
@@ -228,7 +228,7 @@ export const enFinalCta = {
 } as const;
 
 export const enFooter = {
-  tagline: 'Professional at-home therapeutic massage in Torrevieja and the surrounding area.',
+  tagline: 'Professional at-home therapeutic massage in Alicante and the surrounding area.',
   linksHeading: 'Links',
   contactHeading: 'Contact',
   copyright: 'All rights reserved.',
